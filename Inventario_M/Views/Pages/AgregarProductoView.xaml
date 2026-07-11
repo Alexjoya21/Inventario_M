@@ -1,0 +1,83 @@
+﻿<UserControl x:Class="Inventario_M.Views.Pages.AgregarProductoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="30">
+
+        <StackPanel Width="400">
+
+            <TextBlock Text="Agregar Producto"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+            <!-- CODIGO DE BARRAS -->
+            <TextBlock Text="Código de barras"/>
+            <TextBox x:Name="txtCodigo"
+                     Height="35"
+                     KeyDown="Codigo_KeyDown"/>
+
+            <!-- NOMBRE -->
+            <TextBlock Text="Nombre" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtNombre"
+                     Height="35"/>
+
+            <!-- PRECIO -->
+            <TextBlock Text="Precio" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtPrecio"
+                     Height="35"/>
+
+            <!-- STOCK -->
+            <TextBlock Text="Stock" Margin="0,10,0,0"/>
+
+            <StackPanel Orientation="Horizontal">
+
+                <Button Content="-" Width="40" Click="Menos_Click"/>
+
+                <TextBox x:Name="txtStock"
+                         Width="100"
+                         Height="35"
+                         Text="0"
+                         HorizontalContentAlignment="Center"/>
+
+                <Button Content="+" Width="40" Click="Mas_Click"/>
+
+            </StackPanel>
+
+            <!-- CATEGORIA -->
+            <TextBlock Text="Categoría" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cbCategoria"
+                      Height="35">
+                <ComboBoxItem Content="Bebidas"/>
+                <ComboBoxItem Content="Snacks"/>
+                <ComboBoxItem Content="Dulces"/>
+                <ComboBoxItem Content="Abarrotes"/>
+                <ComboBoxItem Content="Lácteos"/>
+            </ComboBox>
+
+            <!-- BOTON -->
+            <Button Content="Guardar Producto"
+                    Height="45"
+                    Margin="0,20,0,0"
+                    Background="#6C63FF"
+                    Foreground="White"
+                    Click="Guardar_Click"/>
+
+        </StackPanel>
+        <Grid x:Name="ToastContainer"
+              VerticalAlignment="Top"
+              HorizontalAlignment="Right"
+              Margin="0,20,20,0"
+              Visibility="Collapsed">
+
+                <Border Background="#333"
+                CornerRadius="8"
+                Padding="12">
+
+                    <TextBlock x:Name="ToastText"
+                       Foreground="White"
+                       FontSize="14"/>
+                </Border>
+        </Grid>
+    </Grid>
+</UserControl>
